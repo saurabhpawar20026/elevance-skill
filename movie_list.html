@@ -1,0 +1,27 @@
+{% for movie in movies %}
+
+<h1>{{ movie.title }}</h1>
+
+{% if movie.safe_video_id %}
+
+<iframe
+    width="560"
+    height="315"
+    loading="lazy"
+    sandbox="allow-scripts allow-same-origin allow-presentation"
+    src="https://www.youtube.com/embed/{{ movie.safe_video_id }}"
+    title="YouTube video player"
+    frameborder="0"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+
+{% else %}
+
+<p>Trailer not available</p>
+
+{% endif %}
+
+<hr>
+
+{% endfor %}
